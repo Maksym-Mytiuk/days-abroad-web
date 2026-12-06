@@ -67,14 +67,18 @@ npm run format    # prettier
 
 ## Deployment
 
-Pushing to `main` builds the app and publishes it to
-[maksym-mytiuk.github.io](https://maksym-mytiuk.github.io/) via the `Deploy` workflow,
-which pushes `dist/` to the `master` branch of the `Maksym-Mytiuk.github.io` repository.
-It can also be triggered manually from the Actions tab.
+Pushing to `main` builds the app with `BASE_PATH=/days-abroad/` and publishes it to
+[maksym-mytiuk.github.io/days-abroad](https://maksym-mytiuk.github.io/days-abroad/) via the `Deploy` workflow,
+which pushes `dist/` into the `days-abroad/` folder of the `master` branch of the `Maksym-Mytiuk.github.io`
+repository. That repository also hosts the landing page and the other apps, each in its own folder; only this app's
+folder is replaced on each deploy. It can also be triggered manually from the Actions tab.
 
 The workflow needs these repository secrets: the six `VITE_FIREBASE_*` values used at
 build time, plus `PAGES_DEPLOY_KEY` — the private half of a write-enabled deploy key on
 the target repository.
+
+Deep links work because the root `404.html` of that site redirects `/days-abroad/<path>` to
+`/days-abroad/?redirect=/<path>`, and `index.html` restores the real URL before the router starts.
 
 For sign-in to work on the deployed site, the Pages domain must be listed under
 Firebase Console → Authentication → Settings → Authorized domains.
