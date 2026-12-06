@@ -1,5 +1,5 @@
 import React from 'react';
-import { createBrowserRouter, redirect } from 'react-router';
+import { createBrowserRouter, redirect, type RouteObject } from 'react-router';
 
 import user from '@/common/services/db/User';
 import Loader from '@/common/components/Loader';
@@ -20,7 +20,7 @@ export const ROUTES = {
   SIGN_IN: '/signin',
 } as const;
 
-export const router = createBrowserRouter([
+const routes: RouteObject[] = [
   {
     element: <App />,
     hydrateFallbackElement: <Loader />,
@@ -78,4 +78,6 @@ export const router = createBrowserRouter([
     element: <NotFound />,
     path: '*',
   },
-]);
+];
+
+export const router = createBrowserRouter(routes, { basename: import.meta.env.BASE_URL });
