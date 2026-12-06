@@ -30,6 +30,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
+          BASE_PATH: /days-abroad/
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
           VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
           VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
@@ -37,20 +38,15 @@ jobs:
           VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
           VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
 
-      # Client-side routing: GitHub Pages returns 404 for deep links, and serving
-      # index.html as the 404 page lets the router resolve them.
-      - name: Add SPA fallback
-        run: cp dist/index.html dist/404.html
-
-      - name: Publish to Maksym-Mytiuk.github.io
+      - name: Publish to Maksym-Mytiuk.github.io/days-abroad
         uses: peaceiris/actions-gh-pages@v4
         with:
           deploy_key: ${{ secrets.PAGES_DEPLOY_KEY }}
           external_repository: Maksym-Mytiuk/Maksym-Mytiuk.github.io
           publish_branch: master
           publish_dir: ./dist
-          # Replaces the previous site's files but keeps history, so the build that
-          # was there before this app took over the root stays recoverable.
+          # With destination_dir this only replaces the days-abroad folder, not the other apps.
+          destination_dir: days-abroad
           keep_files: false
           user_name: github-actions[bot]
           user_email: github-actions[bot]@users.noreply.github.com
